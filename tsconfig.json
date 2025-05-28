@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "baseUrl": ".",
     "target": "ES2017",
     "lib": [
       "dom",
@@ -23,23 +24,23 @@
       }
     ],
     "paths": {
-      "@": [
-        "./src"
+      "@/*": [
+        "src/*"
       ],
-      "@app": [
-        "./src/app"
+      "@app/*": [
+        "src/app/*"
       ],
-      "@components": [
-        "./src/components"
+      "@components/*": [
+        "src/components/*"
       ],
-      "@config": [
-        "./src/config"
+      "@config/*": [
+        "src/config/*"
       ],
-      "@features": [
-        "./src/features"
+      "@features/*": [
+        "src/features/*"
       ],
-      "@store": [
-        "./src/store"
+      "@store/*": [
+        "src/store/*"
       ]
     }
   },
