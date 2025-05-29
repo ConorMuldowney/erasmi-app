@@ -1,8 +1,22 @@
+/* 
+  CORE
+  RICH_BLACK: #151D28
+  INDIGO_DYE: #344966
+  BABY_POWDER: #F0F4EF
+  SALMON: #FF7E6B
+
+  UTIL
+  ATOMIC_TANGERINE: #FF934F
+  CARDINAL: #B92736
+  SHAMROCK_GREEN: #1F985A
+*/
+
 @import "tailwindcss";
 
 :root {
+  --accent: #FF7E6B;
   --background: #F0F4EF;
-  --foreground: #344966;
+  --foreground: #151D28;
 }
 
 @theme inline {
