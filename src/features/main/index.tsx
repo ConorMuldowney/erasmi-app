@@ -116,8 +116,10 @@ export default function Home() {
 
   return (
     <main className="p-4 h-full w-full overflow-auto">
-      <div className="rounded-xl shadow-md p-6 space-y-6 w-full h-full">
+      <div className="rounded-xl shadow-md p-4 sm:p-6 space-y-6 w-full max-w-xl mx-auto">
         <div className="space-y-4">
+          
+          {/* Language Selection */}
           <div>
             <label className="block text-sm font-medium">Native Language</label>
             <Select
@@ -145,8 +147,9 @@ export default function Home() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-6">
-            <div>
+          {/* Tense and Toggles */}
+          <div className="flex flex-col gap-y-6 md:flex-row md:gap-x-6">
+            <div className="w-full md:w-1/2">
               <label className="block text-sm font-medium">Tense</label>
               <Radio
                 value={tense}
@@ -154,28 +157,37 @@ export default function Home() {
                 onChange={setTense}
               />
             </div>
-            <div>
-              <label className="block text-sm font-medium">Use clauses?</label>
-              <Toggle
-                checked={useClauses}
-                onChange={setUseClauses}
-              />
 
-              <label className="block text-sm font-medium">Use separable verbs?</label>
-              <Toggle
-                checked={useSeparable}
-                onChange={setUseSeparable}
-              />
+            <div className="w-full md:w-1/2 space-y-4">
+              <div>
+                <label className="block text-sm font-medium">Use clauses?</label>
+                <Toggle
+                  checked={useClauses}
+                  onChange={setUseClauses}
+                />
+              </div>
 
-              <label className="block text-sm font-medium">Use negation?</label>
-              <Toggle
-                checked={useNegation}
-                onChange={setUseNegation}
-              />  
+              <div>
+                <label className="block text-sm font-medium">Use separable verbs?</label>
+                <Toggle
+                  checked={useSeparable}
+                  onChange={setUseSeparable}
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium">Use negation?</label>
+                <Toggle
+                  checked={useNegation}
+                  onChange={setUseNegation}
+                />
+              </div>
             </div>
           </div>
-        
+
+          {/* Action Buttons */}
           <Button
+            className="w-full"
             onClick={() => {
               setUserTranslation('')
               generateSentence()
@@ -185,21 +197,25 @@ export default function Home() {
             {loading ? 'Generating...' : 'Generate Sentence'}
           </Button>
 
+          {/* Sentence Display */}
           {sentence && (
-            <div className='py-2'>
-              Translate: {sentence}
+            <div className="py-2 text-center font-medium">
+              Translate: <span className="italic">{sentence}</span>
             </div>
           )}
 
+          {/* Translation Input */}
           {sentence && (
-            <div>
+            <div className="space-y-4">
               <Input
-                placeholder='Your Translation'
+                className="w-full"
+                placeholder="Your Translation"
                 type="text"
                 value={userTranslation}
                 onChange={setUserTranslation}
               />
               <Button
+                className="w-full"
                 onClick={checkTranslation}
                 disabled={loading}
               >
