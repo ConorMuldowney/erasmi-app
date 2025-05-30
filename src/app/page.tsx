@@ -1,9 +1,26 @@
-'use client'
-import { Feedback, Landing, Main, ThemeToggle } from '@/features';
-import { useResultStore } from '@/store';
+// 'use client'
+// import { Feedback, Landing, Main, ThemeToggle } from '@/features';
+// import { useResultStore } from '@/store';
+'use client';
+
+import { useAuth } from '@/providers/AuthProvider';
+import { Login } from '@/features';
 
 export default function Home() {
-  const { result } = useResultStore();
+  const { user, signOut } = useAuth();
+
+  if (!user) return <Login />;
+
+  return (
+    <div>
+      <h1>Welcome, {user.email}</h1>
+      <button onClick={signOut}>Sign Out</button>
+    </div>
+  );
+}
+
+// export default function Home() {
+  // const { result } = useResultStore();
 
   // <div className="flex flex-col h-screen">
   //   <header className="flex items-center p-8">
@@ -28,7 +45,7 @@ export default function Home() {
   //   </div>
   // </div>
 
-  return (
-    <Landing />
-  );
-}
+//   return (
+//     <Landing />
+//   );
+// }

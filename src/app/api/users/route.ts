@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/utils/prisma';
+import { prisma } from '@/lib/prisma/prisma';
 
 export async function GET() {
   const users = await prisma.user.findMany();
