@@ -115,7 +115,7 @@ export default function Home() {
   };
 
   return (
-    <main className="p-8 h-full w-full overflow-auto">
+    <main className="p-4 h-full w-full overflow-auto">
       <div className="rounded-xl shadow-md p-6 space-y-6 w-full h-full">
         <div className="space-y-4">
           <div>
