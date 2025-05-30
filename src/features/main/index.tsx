@@ -1,14 +1,12 @@
 "use client"
 import { useState } from 'react';
 import { Button, Input, Radio, Select, Toggle } from '@/components/ui';
-import { ContentLayout } from '@/components/layouts';
-import ReactMarkdown from 'react-markdown';
+import { useResultStore } from '@/store';
 
 const languageOptions = [
-  { id: 1, label: "Spanish", value: "Spanish" },
-  { id: 2, label: "English", value: "English" },
-  { id: 3, label: "Dutch", value: "Dutch" },
-  { id: 4, label: "French", value: "French" }
+  { id: 1, label: "English", value: "English" },
+  { id: 2, label: "Dutch", value: "Dutch" },
+  { id: 3, label: "French", value: "French" }
 ]
 
 const levelOptions = [
@@ -62,8 +60,9 @@ export default function Home() {
   const [targetLang, setTargetLang] = useState<string>('Dutch');
   const [sentence, setSentence] = useState<string>('');
   const [userTranslation, setUserTranslation] = useState<string>('');
-  const [result, setResult] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
+
+  const { setResult } = useResultStore();
 
   const generateSentence = async () => {
     setLoading(true);
@@ -116,8 +115,8 @@ export default function Home() {
   };
 
   return (
-    <main className="p-8">
-      <div className="max-w-xl mx-auto rounded-xl shadow-md p-6 space-y-6">
+    <main className="p-8 h-full w-full overflow-auto">
+      <div className="rounded-xl shadow-md p-6 space-y-6 w-full h-full">
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium">Native Language</label>
@@ -207,14 +206,6 @@ export default function Home() {
                 {loading ? 'Checking...' : 'Check Translation'}
               </Button>
             </div>
-          )}
-
-          {result && (
-            <ContentLayout title="Feedback">
-              <ReactMarkdown>
-                { result }
-              </ReactMarkdown>
-            </ContentLayout>
           )}
         </div>
       </div>

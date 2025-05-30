@@ -23,7 +23,9 @@ export default function Radio({
       {options.map((option) => (
         <label
           key={option.value}
-          className="inline-flex items-center cursor-pointer"
+          className={`group inline-flex items-center cursor-pointer ${
+            value === option.value ? "text-[var(--accent)]" : "text-inherit"
+          } hover:text-[var(--accent)] transition-colors duration-300 ease-in-out`}
         >
           <input
             type="radio"
@@ -34,9 +36,9 @@ export default function Radio({
             className="hidden"
           />
           <span
-            className={`w-4 h-4 mr-2 inline-block rounded-full border border-neutral-300 ${
-              value === option.value ? "bg-[#FF7E6B]" : "bg-transparent"
-            }`}
+            className={`w-4 h-4 mr-2 inline-block rounded-full border
+              ${value === option.value ? "bg-[var(--accent)] border-[var(--accent)]" : "bg-transparent border-[var(--border)]"}
+              group-hover:border-[var(--accent)] transition-colors duration-300 ease-in-out`}
           />
           {option.label}
         </label>
