@@ -1,25 +1,41 @@
+/* 
+  CORE
+  RICH_BLACK: #151D28
+  INDIGO_DYE: #344966
+  BABY_POWDER: #F0F4EF
+  SALMON: #FF7E6B
+
+  UTIL
+  ATOMIC_TANGERINE: #FF934F
+  CARDINAL: #B92736
+  SHAMROCK_GREEN: #1F985A
+*/
+
 @import "tailwindcss";
 
 :root {
-  --background: #F0F4EF;
-  --foreground: #344966;
+  --font-satoshi: 'Satoshi', sans-serif;
+  --font-chillax: 'Chillax', sans-serif;
+  --background: #FAF6F6;
+  --text: #211A1D;
+  --accent: #00B896;
+  --border: #F1E5E5;
+  --toggle-color: #FAF6F6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #344966;
-    --foreground: #F0F4EF;
-  }
+html[data-theme='dark'] {
+  --font-satoshi: 'Satoshi', sans-serif;
+  --font-chillax: 'Chillax', sans-serif;
+  --background: #211A1D;
+  --text: #FAF6F6;
+  --accent: #00B896;
+  --border: #392D32;
+  --toggle-color: #FAF6F6;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  font-family: var(--font-chillax);
+  background-color: var(--background);
+  color: var(--text);
+  transition: background-color, 0.3s ease, color 0.3s ease;
 }
