@@ -23,7 +23,7 @@ export default function Login() {
   }
 
   return (
-    <main className="p-6 h-full w-full flex items-center justify-center overflow-auto bg-[var(--accent)]">
+    <main className="p-6 h-full w-full flex items-center justify-center overflow-auto">
       <div className="
         rounded-xl shadow-md p-6 space-y-6
         w-full max-w-md
