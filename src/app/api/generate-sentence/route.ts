@@ -22,6 +22,6 @@ export async function POST(req: NextRequest) {
     const sentence = completion.choices[0].message.content?.trim() ?? 'No sentence generated.';
     return NextResponse.json({ sentence });
   } catch (error) {
-    return NextResponse.json({ error: 'Failed to generate sentence.' }, { status: 500 });
+    return NextResponse.json({ error: `Failed to generate sentence. ${error}` }, { status: 500 });
   }
 }

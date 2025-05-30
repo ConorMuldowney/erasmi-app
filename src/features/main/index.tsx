@@ -29,26 +29,26 @@ const tenseOptions = [
   { label: "Conditional Perfect", value: "conditional perfect" }
 ]
 
-const DUMMY_SENTENCE = "The cat is sleeping under the big tree.";
-const DUMMY_RESULT = `Your translation is not completely correct. Here are a few points to consider:
+// const DUMMY_SENTENCE = "The cat is sleeping under the big tree.";
+// const DUMMY_RESULT = `Your translation is not completely correct. Here are a few points to consider:
 
-1. **Verb Conjugation**  
-   The Dutch verb "slapen" means "to sleep."  
-   Its correct conjugation for "the cat is sleeping" (present tense) is **"slaapt"**, not **"slapt."**
+// 1. **Verb Conjugation**  
+//    The Dutch verb "slapen" means "to sleep."  
+//    Its correct conjugation for "the cat is sleeping" (present tense) is **"slaapt"**, not **"slapt."**
 
-2. **Definite vs. Indefinite Article**  
-   In the sentence "The cat is sleeping," **"de"** is the correct Dutch definite article for "the."  
-   For "the big tree," it should be **"de grote boom."**
+// 2. **Definite vs. Indefinite Article**  
+//    In the sentence "The cat is sleeping," **"de"** is the correct Dutch definite article for "the."  
+//    For "the big tree," it should be **"de grote boom."**
 
-3. **Noun Translation**  
-   The English word **"tree"** translates to **"boom"** in Dutch.  
-   So, "tree" should be translated to **"boom."**
+// 3. **Noun Translation**  
+//    The English word **"tree"** translates to **"boom"** in Dutch.  
+//    So, "tree" should be translated to **"boom."**
 
-4. **Adjective Agreement**  
-   In Dutch, the adjective **"big"** translates to **"groot."**  
-   Because of the definite article and the noun gender, it becomes **"grote"** in this context.
+// 4. **Adjective Agreement**  
+//    In Dutch, the adjective **"big"** translates to **"groot."**  
+//    Because of the definite article and the noun gender, it becomes **"grote"** in this context.
 
-✅ **Correct Translation**: "De kat slaapt onder de grote boom."`;
+// ✅ **Correct Translation**: "De kat slaapt onder de grote boom."`;
 
 export default function Home() {
   const [level, setLevel] = useState<string>('A2');
@@ -84,7 +84,7 @@ export default function Home() {
       setSentence(data.sentence);
       // setSentence(DUMMY_SENTENCE);
     } catch (error) {
-      setSentence('Error generating sentence.');
+      setSentence(`Error generating sentence. ${error}`);
     } finally {
       setLoading(false);
     }
@@ -108,7 +108,7 @@ export default function Home() {
       setResult(data.feedback.replace(/\\ /g, '\n'));
       // setResult(DUMMY_RESULT)
     } catch (error) {
-      setResult('Error checking translation.');
+      setSentence(`Error generating sentence. ${error}`);
     } finally {
       setLoading(false);
     }

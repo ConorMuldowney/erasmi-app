@@ -29,6 +29,6 @@ export async function POST(req: NextRequest) {
     const feedback = completion.choices[0].message.content?.trim() ?? 'No feedback.';
     return NextResponse.json({ feedback });
   } catch (error) {
-    return NextResponse.json({ error: 'Failed to check translation' }, { status: 500 });
+    return NextResponse.json({ error: `Failed to check translation. ${error}` }, { status: 500 });
   }
 }

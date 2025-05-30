@@ -1,56 +1,81 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 import { createClient } from '@/lib/supabase/client';
-import type { User } from '@supabase/supabase-js';
+import type { SupabaseClient, User, Session } from '@supabase/supabase-js';
+import type { Database } from '@/types/supabase';
 
 type AuthContextType = {
   user: User | null;
-  signOut: () => void;
+  signOut: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/**
+ * Provides the authenticated user to children via React context.
+ *
+ * @param props.children - React children that require authentication context.
+ */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const supabase = createClient();
+  const supabase: SupabaseClient<Database> = createClient();
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
+    // Initial session load
     supabase.auth.getSession().then(({ data }) => {
-      const user = data.session?.user ?? null;
-      setUser(user);
-  
-      if (user) {
-        // Sync to Prisma DB
-        fetch('/api/user', {
-          method: 'POST',
-          body: JSON.stringify({ id: user.id, email: user.email, name: user.user_metadata?.full_name }),
-          headers: { 'Content-Type': 'application/json' },
-        });
+      const currentUser = data.session?.user ?? null;
+      setUser(currentUser);
+
+      if (currentUser) {
+        syncUserToDB(currentUser);
       }
     });
-  
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      const user = session?.user ?? null;
-      setUser(user);
-  
-      if (user) {
-        fetch('/api/user', {
-          method: 'POST',
-          body: JSON.stringify({ id: user.id, email: user.email, name: user.user_metadata?.full_name }),
-          headers: { 'Content-Type': 'application/json' },
-        });
+
+    // Listen for auth state changes
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session: Session | null) => {
+        const currentUser = session?.user ?? null;
+        setUser(currentUser);
+
+        if (currentUser) {
+          syncUserToDB(currentUser);
+        }
       }
-    });
-  
+    );
+
     return () => {
       listener?.subscription.unsubscribe();
     };
-  }, []);
+  }, [supabase]);
 
+  /**
+   * Signs the user out of Supabase and clears local state.
+   */
   const signOut = async () => {
     await supabase.auth.signOut();
     setUser(null);
+  };
+
+  /**
+   * Optionally syncs the user to the database via API.
+   */
+  const syncUserToDB = (user: User) => {
+    fetch('/api/user', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: user.id,
+        email: user.email,
+        name: user.user_metadata?.full_name ?? null,
+      }),
+      headers: { 'Content-Type': 'application/json' },
+    });
   };
 
   return (
@@ -60,8 +85,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useAuth() {
+/**
+ * A hook to access the current authenticated user and sign-out function.
+ * Must be used within an `AuthProvider`.
+ *
+ * @throws Error if used outside of `AuthProvider`.
+ */
+export function useAuth(): AuthContextType {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  if (!ctx) {
+    throw new Error('useAuth must be used within AuthProvider');
+  }
   return ctx;
 }
