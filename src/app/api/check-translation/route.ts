@@ -9,11 +9,15 @@ export async function POST(req: NextRequest) {
   const prompt = `
     I am learning ${targetLang}.
     My language level is ${level}.
-    I was given this ${nativeLang} sentence: "${sentence}" to translate.
-    I am translating it to: "${userTranslation}".
-    Is the translation correct?
-    If so return "Correct"
-    If not, return "Incorrect" followed by the correct translation.
+    I was given this sentence in ${nativeLang}: "${sentence}" to translate into ${targetLang}.
+    My translation: "${userTranslation}"
+    
+    Please evaluate the translation for correctness and naturalness.
+    If the translation is acceptable, respond with:
+    - "Correct" followed by a brief explanation of why it's acceptable and what nuances it includes.
+    If the translation is not fully correct or could be improved, respond with:
+    - "Partially correct" or "Incorrect", followed by a corrected version and a brief explanation of the error or improvement.
+    Accept natural, idiomatic variations and not only literal or model translations.
   `;
 
   try {
