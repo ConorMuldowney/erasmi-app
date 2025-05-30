@@ -1,7 +1,6 @@
 'use client';
 
 import { useAuth } from '@/providers/AuthProvider';
-import { useEffect, useState } from 'react';
 import { ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline';
 
 export default function Logout() {
