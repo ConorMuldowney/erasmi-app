@@ -48,8 +48,9 @@ export function CourseSwitcher({
                 <Flag
                   code={activeCourse.countryCode}
                   gradient="real-linear"
+                  hasBorder={false}
+                  hasDropShadow={true}
                   size="m"
-                  hasDropShadow
                 />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -77,8 +78,9 @@ export function CourseSwitcher({
                   <Flag
                     code={courses[index].countryCode}
                     gradient="real-linear"
+                    hasBorder={false}
+                    hasDropShadow={true}
                     size="m"
-                    hasDropShadow
                   />
                 </div>
                 {course.name}
