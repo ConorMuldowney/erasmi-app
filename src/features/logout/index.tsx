@@ -1,18 +1,20 @@
-'use client';
+'use client'
 
-import { useAuth } from '@/providers/AuthProvider';
-import { ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline';
+import { useAuth } from '@/providers/AuthProvider'
+import { LogOut } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 export default function Logout() {
-  const { signOut } = useAuth();
+  const { signOut } = useAuth()
 
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="icon"
       onClick={signOut}
-      className="flex items-center justify-center cursor-pointer hover:text-[var(--accent)] transition-colors duration-300 ease-in-out"
-      aria-label="logout"
+      aria-label="Logout"
     >
-      <ArrowRightOnRectangleIcon className="w-6 h-6" />
-    </button>
-  );
+      <LogOut className="w-5 h-5" />
+    </Button>
+  )
 }

@@ -1,8 +1,23 @@
 'use client'
 
 import { useAuth } from '@/providers/AuthProvider';
-import { Feedback, Login, Logout, Main, ThemeToggle } from '@/features';
+import { Login } from '@/features';
 import { useResultStore } from '@/store';
+import { AppSidebar } from "@/components/app-sidebar"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Separator } from "@/components/ui/separator"
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
 
 export default function Home() {
   const { user } = useAuth();
@@ -11,41 +26,38 @@ export default function Home() {
   if (!user) return <Login />;
 
   return (
-    <div className="flex flex-col min-h-screen">
-      
-      {/* Header */}
-      <header className="flex justify-center items-center py-6 sm:py-8">
-        <span className="font-[var(--font-chillax)] font-bold text-4xl sm:text-6xl md:text-8xl text-[var(--accent)] pointer-events-none">
-          erasmi.
-        </span>
-      </header>
-
-      {/* Main content area */}
-      <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
-        
-        {/* Main Section */}
-        <main
-          className={`w-full px-4 sm:px-6 md:px-8 py-4 md:py-0 flex justify-center overflow-auto transition-all duration-500 ease-in-out ${
-            result ? "md:w-1/2" : "md:max-w-3xl md:mx-auto"
-          }`}
-        >
-          <Main />
-        </main>
-
-        {/* Feedback Section */}
-        <aside
-          className={`transition-all duration-500 transition-opacity duration-2500 ease-in-out overflow-auto
-            ${result ? "w-full md:w-1/2 opacity-100 px-4 sm:px-6 md:px-8 py-4 md:py-0" : "w-0 opacity-0 p-0 overflow-hidden"}`}
-        >
-          {result && <Feedback result={result} />}
-        </aside>
-      </div>
-
-      {/* Footer */}
-      <footer className="flex justify-center md:justify-end items-center gap-4 py-4 px-4 sm:px-6 md:px-8">
-        <ThemeToggle />
-        <Logout />
-      </footer>
-    </div>
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <header className="flex h-16 shrink-0 items-center gap-2">
+          <div className="flex items-center gap-2 px-4">
+            <SidebarTrigger className="-ml-1" />
+            <Separator
+              orientation="vertical"
+              className="mr-2 data-[orientation=vertical]:h-4"
+            />
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem className="hidden md:block">
+                  Some project name
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="hidden md:block" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Table view</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </header>
+        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+          <div className="grid auto-rows-min gap-4 md:grid-cols-3">
+            <div className="bg-muted/50 aspect-video rounded-xl" />
+            <div className="bg-muted/50 aspect-video rounded-xl" />
+            <div className="bg-muted/50 aspect-video rounded-xl" />
+          </div>
+          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

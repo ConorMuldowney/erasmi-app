@@ -1,10 +1,10 @@
 export default function Landing() {
   return (
-    <main className="h-screen w-screen flex flex-col justify-center items-center">
-      <h1 className="font-bold text-9xl text-[var(--accent)]">
+    <main className="h-screen w-screen flex flex-col items-center justify-center text-center space-y-4">
+      <h1 className="text-7xl font-bold text-primary">
         erasmi
       </h1>
-      <h2 className="text-2xl text-[var(--accent)]">
+      <h2 className="text-xl text-muted-foreground">
         your library is your paradise
       </h2>
     </main>
