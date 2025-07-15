@@ -10,9 +10,9 @@ import {
 } from "lucide-react"
 
 import { useAuth } from '@/providers/AuthProvider';
-import { NavProjects } from "@/components/nav-projects"
+import { NavExercises } from "@/components/nav-exercises"
 import { NavUser } from "@/components/nav-user"
-import { NavSecondary } from "@/components/nav-secondary"
+import { NavTools } from "@/components/nav-tools"
 import { CourseSwitcher } from "@/components/course-switcher"
 import {
   Sidebar,
@@ -56,7 +56,7 @@ const data = {
     //   countryCode: "GB-UKM",
     // }
   ],
-  projects: [
+  exercises: [
     {
       name: "Flashcards",
       url: "/flashcards",
@@ -73,14 +73,14 @@ const data = {
       icon: Languages,
     },
   ],
-  navSecondary: [
+  tools: [
     {
-      title: "Progress",
+      name: "Progress",
       url: "/progress",
       icon: ChartLine,
     },
     {
-      title: "Review",
+      name: "Review",
       url: "/review",
       icon: SpellCheck2,
     },
@@ -95,8 +95,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <CourseSwitcher courses={data.courses} />
       </SidebarHeader>
       <SidebarContent>
-        <NavProjects projects={data.projects} />
-        <NavSecondary items={data.navSecondary} className="mt-auto" />
+        <NavExercises exercises={data.exercises} />
+        <NavTools tools={data.tools}/>
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={user} />

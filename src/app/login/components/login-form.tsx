@@ -6,18 +6,21 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useRouter } from 'next/router';
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   const supabase = createClient();
+  const router = useRouter();
 
   async function handleLogin({ email, password }: { email: string; password: string }) {
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
+    router.push('/');
   }
 
   return (

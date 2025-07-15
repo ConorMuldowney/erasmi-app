@@ -1,8 +1,6 @@
 "use client"
 
-import {
-  type LucideIcon,
-} from "lucide-react"
+import { type LucideIcon } from "lucide-react"
 
 import {
   SidebarGroup,
@@ -12,25 +10,26 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
-export function NavProjects({
-  projects,
+export function NavExercises({
+  exercises,
 }: {
-  projects: {
+  exercises: {
     name: string
     url: string
     icon: LucideIcon
+    isActive?: boolean
   }[]
 }) {
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Projects</SidebarGroupLabel>
+      <SidebarGroupLabel>Exercises</SidebarGroupLabel>
       <SidebarMenu>
-        {projects.map((item, index) => (
-          <SidebarMenuItem key={item.name}>
+        {exercises.map((exercise, index) => (
+          <SidebarMenuItem key={exercise.name}>
             <SidebarMenuButton asChild>
-              <a href={item.url}>
-                <item.icon />
-                <span>{item.name}</span>
+              <a href={exercise.url}>
+                <exercise.icon />
+                <span>{exercise.name}</span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
