@@ -11,12 +11,11 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { HomeIcon } from 'lucide-react';
 
 function formatSegment(segment: string) {
   return segment
     .replace(/-/g, ' ')
-    .replace(/\b\w/g, (l) => l.toUpperCase());
+    .replace(/\b\w/g, l => l.toUpperCase());
 }
 
 export function AppBreadcrumbs() {
