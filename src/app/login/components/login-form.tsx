@@ -16,7 +16,7 @@ export function LoginForm({
   const router = useRouter();
 
   async function handleLogin({ email, password }: { email: string; password: string }) {
-    const { error } = await supabase.auth.signInWithPassword({
+    await supabase.auth.signInWithPassword({
       email,
       password,
     });

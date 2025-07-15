@@ -1,4 +1,10 @@
-export default function FlashcardDetailPage({ params }: { params: { id: string } }) {
+type PageProps = {
+  params: {
+    id: string;
+  };
+};
+
+export default function FlashcardDetailPage({ params }: PageProps) {
   return (
     <div>
       <h1>Flashcard Detail Page</h1>

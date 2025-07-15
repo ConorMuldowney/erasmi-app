@@ -24,7 +24,7 @@ export function NavExercises({
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
       <SidebarGroupLabel>Exercises</SidebarGroupLabel>
       <SidebarMenu>
-        {exercises.map((exercise, index) => (
+        {exercises.map((exercise) => (
           <SidebarMenuItem key={exercise.name}>
             <SidebarMenuButton asChild>
               <a href={exercise.url}>

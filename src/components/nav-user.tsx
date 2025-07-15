@@ -39,7 +39,15 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useAuth } from '@/providers/AuthProvider'
 import { useTheme } from "next-themes"
 
-export function NavUser({ user }: any) {
+type NavUserProps = {
+  user: {
+    avatar: string;
+    name: string;
+    email: string;
+  };
+};
+
+export function NavUser({ user }: NavUserProps) {
   const { isMobile } = useSidebar()
   const { theme, setTheme } = useTheme()
   const { signOut } = useAuth()
