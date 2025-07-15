@@ -13,6 +13,7 @@ import type { Database } from '@/types/supabase';
 
 type AuthContextType = {
   user: User | null;
+  loading: boolean;
   signOut: () => Promise<void>;
 };
 
@@ -20,12 +21,11 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 /**
  * Provides the authenticated user to children via React context.
- *
- * @param props.children - React children that require authentication context.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const supabase: SupabaseClient<Database> = createClient();
   const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Initial session load
@@ -36,6 +36,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (currentUser) {
         syncUserToDB(currentUser);
       }
+
+      setLoading(false);
     });
 
     // Listen for auth state changes
@@ -47,6 +49,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (currentUser) {
           syncUserToDB(currentUser);
         }
+
+        setLoading(false);
       }
     );
 
@@ -55,17 +59,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [supabase]);
 
-  /**
-   * Signs the user out of Supabase and clears local state.
-   */
   const signOut = async () => {
     await supabase.auth.signOut();
     setUser(null);
   };
 
-  /**
-   * Optionally syncs the user to the database via API.
-   */
   const syncUserToDB = (user: User) => {
     fetch('/api/user', {
       method: 'POST',
@@ -79,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signOut }}>
       {children}
     </AuthContext.Provider>
   );
@@ -88,8 +86,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 /**
  * A hook to access the current authenticated user and sign-out function.
  * Must be used within an `AuthProvider`.
- *
- * @throws Error if used outside of `AuthProvider`.
  */
 export function useAuth(): AuthContextType {
   const ctx = useContext(AuthContext);

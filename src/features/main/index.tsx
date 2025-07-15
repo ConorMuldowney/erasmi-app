@@ -1,21 +1,36 @@
-"use client"
-import { useState } from 'react';
-import { Button, Input, Radio, Select, Toggle } from '@/components/ui';
-import { useResultStore } from '@/store';
+'use client'
+
+import { useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem
+} from '@/components/ui/select'
+import {
+  RadioGroup,
+  RadioGroupItem
+} from '@/components/ui/radio-group'
+import { Label } from '@/components/ui/label'
+import { useResultStore } from '@/store'
 
 const languageOptions = [
-  { id: 1, label: "English", value: "English" },
-  { id: 2, label: "Dutch", value: "Dutch" },
-  { id: 3, label: "French", value: "French" }
+  { label: "English", value: "English" },
+  { label: "Dutch", value: "Dutch" },
+  { label: "French", value: "French" }
 ]
 
 const levelOptions = [
-  { id: 1, label: "A1", value: "A1" },
-  { id: 2, label: "A2", value: "A2" },
-  { id: 3, label: "B1", value: "B1" },
-  { id: 4, label: "B2", value: "B2" },
-  { id: 5, label: "C1", value: "C1" },
-  { id: 6, label: "C2", value: "C2" }
+  { label: "A1", value: "A1" },
+  { label: "A2", value: "A2" },
+  { label: "B1", value: "B1" },
+  { label: "B2", value: "B2" },
+  { label: "C1", value: "C1" },
+  { label: "C2", value: "C2" }
 ]
 
 const tenseOptions = [
@@ -29,44 +44,23 @@ const tenseOptions = [
   { label: "Conditional Perfect", value: "conditional perfect" }
 ]
 
-// const DUMMY_SENTENCE = "The cat is sleeping under the big tree.";
-// const DUMMY_RESULT = `Your translation is not completely correct. Here are a few points to consider:
-
-// 1. **Verb Conjugation**  
-//    The Dutch verb "slapen" means "to sleep."  
-//    Its correct conjugation for "the cat is sleeping" (present tense) is **"slaapt"**, not **"slapt."**
-
-// 2. **Definite vs. Indefinite Article**  
-//    In the sentence "The cat is sleeping," **"de"** is the correct Dutch definite article for "the."  
-//    For "the big tree," it should be **"de grote boom."**
-
-// 3. **Noun Translation**  
-//    The English word **"tree"** translates to **"boom"** in Dutch.  
-//    So, "tree" should be translated to **"boom."**
-
-// 4. **Adjective Agreement**  
-//    In Dutch, the adjective **"big"** translates to **"groot."**  
-//    Because of the definite article and the noun gender, it becomes **"grote"** in this context.
-
-// ✅ **Correct Translation**: "De kat slaapt onder de grote boom."`;
-
 export default function Home() {
-  const [level, setLevel] = useState<string>('A2');
-  const [tense, setTense] = useState<string>('present simple');
-  const [useNegation, setUseNegation] = useState<boolean>(false);
-  const [useSeparable, setUseSeparable] = useState<boolean>(false);
-  const [useClauses, setUseClauses] = useState<boolean>(false);
-  const [nativeLang, setNativeLang] = useState<string>('English');
-  const [targetLang, setTargetLang] = useState<string>('Dutch');
-  const [sentence, setSentence] = useState<string>('');
-  const [userTranslation, setUserTranslation] = useState<string>('');
-  const [loading, setLoading] = useState<boolean>(false);
+  const [level, setLevel] = useState('A2')
+  const [tense, setTense] = useState('present simple')
+  const [useNegation, setUseNegation] = useState(false)
+  const [useSeparable, setUseSeparable] = useState(false)
+  const [useClauses, setUseClauses] = useState(false)
+  const [nativeLang, setNativeLang] = useState('English')
+  const [targetLang, setTargetLang] = useState('Dutch')
+  const [sentence, setSentence] = useState('')
+  const [userTranslation, setUserTranslation] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const { setResult } = useResultStore();
+  const { setResult } = useResultStore()
 
   const generateSentence = async () => {
-    setLoading(true);
-    setResult('');
+    setLoading(true)
+    setResult('')
     try {
       const res = await fetch('/api/generate-sentence', {
         method: 'POST',
@@ -77,21 +71,20 @@ export default function Home() {
           tense,
           useClauses,
           useSeparable,
-          useNegation,
-        }),
-      });
-      const data = await res.json();
-      setSentence(data.sentence);
-      // setSentence(DUMMY_SENTENCE);
+          useNegation
+        })
+      })
+      const data = await res.json()
+      setSentence(data.sentence)
     } catch (error) {
-      setSentence(`Error generating sentence. ${error}`);
+      setSentence(`Error generating sentence. ${error}`)
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   const checkTranslation = async () => {
-    setLoading(true);
+    setLoading(true)
     try {
       const res = await fetch('/api/check-translation', {
         method: 'POST',
@@ -101,130 +94,117 @@ export default function Home() {
           level,
           userTranslation,
           targetLang,
-          nativeLang,
-        }),
-      });
-      const data = await res.json();
-      setResult(data.feedback.replace(/\\ /g, '\n'));
-      // setResult(DUMMY_RESULT)
+          nativeLang
+        })
+      })
+      const data = await res.json()
+      setResult(data.feedback.replace(/\\ /g, '\n'))
     } catch (error) {
-      setSentence(`Error generating sentence. ${error}`);
+      setSentence(`Error checking translation. ${error}`)
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
-    <main className="p-4 h-full w-full overflow-auto">
-      <div className="rounded-xl shadow-md p-4 sm:p-6 space-y-6 w-full max-w-xl mx-auto">
-        <div className="space-y-4">
-          
-          {/* Language Selection */}
-          <div>
-            <label className="block text-sm font-medium">Native Language</label>
-            <Select
-              value={nativeLang}
-              onChange={setNativeLang}
-              options={languageOptions}
-            />
-          </div>
+    <div>
+      <div>
+        <Label>Native Language</Label>
+        <Select value={nativeLang} onValueChange={setNativeLang}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select language" />
+          </SelectTrigger>
+          <SelectContent>
+            {languageOptions.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
 
-          <div>
-            <label className="block text-sm font-medium">Desired Language</label>
-            <Select
-              value={targetLang}
-              onChange={setTargetLang}
-              options={languageOptions}
-            />
-          </div>
+      <div>
+        <Label>Target Language</Label>
+        <Select value={targetLang} onValueChange={setTargetLang}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select language" />
+          </SelectTrigger>
+          <SelectContent>
+            {languageOptions.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
 
-          <div>
-            <label className="block text-sm font-medium">Learning Level</label>
-            <Select
-              value={level}
-              onChange={setLevel}
-              options={levelOptions}
-            />
-          </div>
-
-          {/* Tense and Toggles */}
-          <div className="flex flex-col gap-y-6 md:flex-row md:gap-x-6">
-            <div className="w-full md:w-1/2">
-              <label className="block text-sm font-medium">Tense</label>
-              <Radio
-                value={tense}
-                options={tenseOptions}
-                onChange={setTense}
-              />
+      <div>
+        <Label>Level</Label>
+        <Select value={level} onValueChange={setLevel}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select level" />
+          </SelectTrigger>
+          <SelectContent>
+            {levelOptions.map((opt) => (
+              <SelectItem key={opt.value} value={opt.value}>
+                {opt.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div>
+        <Label>Tense</Label>
+        <RadioGroup value={tense} onValueChange={setTense}>
+          {tenseOptions.map((opt) => (
+            <div key={opt.value} className="flex items-center space-x-2">
+              <RadioGroupItem value={opt.value} id={opt.value} />
+              <Label htmlFor={opt.value}>{opt.label}</Label>
             </div>
-
-            <div className="w-full md:w-1/2 space-y-4">
-              <div>
-                <label className="block text-sm font-medium">Use clauses?</label>
-                <Toggle
-                  checked={useClauses}
-                  onChange={setUseClauses}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium">Use separable verbs?</label>
-                <Toggle
-                  checked={useSeparable}
-                  onChange={setUseSeparable}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium">Use negation?</label>
-                <Toggle
-                  checked={useNegation}
-                  onChange={setUseNegation}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <Button
-            className="w-full"
-            onClick={() => {
-              setUserTranslation('')
-              generateSentence()
-            }}
-            disabled={loading}
-          >
-            {loading ? 'Generating...' : 'Generate Sentence'}
-          </Button>
-
-          {/* Sentence Display */}
-          {sentence && (
-            <div className="py-2 text-center font-medium">
-              Translate: <span className="italic">{sentence}</span>
-            </div>
-          )}
-
-          {/* Translation Input */}
-          {sentence && (
-            <div className="space-y-4">
-              <Input
-                className="w-full"
-                placeholder="Your Translation"
-                type="text"
-                value={userTranslation}
-                onChange={setUserTranslation}
-              />
-              <Button
-                className="w-full"
-                onClick={checkTranslation}
-                disabled={loading}
-              >
-                {loading ? 'Checking...' : 'Check Translation'}
-              </Button>
-            </div>
-          )}
+          ))}
+        </RadioGroup>
+      </div>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <Label>Use Clauses</Label>
+          <Switch checked={useClauses} onCheckedChange={setUseClauses} />
+        </div>
+        <div className="flex items-center justify-between">
+          <Label>Use Separable Verbs</Label>
+          <Switch checked={useSeparable} onCheckedChange={setUseSeparable} />
+        </div>
+        <div className="flex items-center justify-between">
+          <Label>Use Negation</Label>
+          <Switch checked={useNegation} onCheckedChange={setUseNegation} />
         </div>
       </div>
-    </main>
-  );
+
+      {/* Action Buttons */}
+      <div>
+        <Button onClick={() => {
+          setUserTranslation('')
+          generateSentence()
+        }} disabled={loading}>
+          {loading ? 'Generating...' : 'Generate Sentence'}
+        </Button>
+      </div>
+
+      {/* Translation Section */}
+      {sentence && (
+        <div>
+          <p>Translate: <em>{sentence}</em></p>
+          <Input
+            value={userTranslation}
+            onChange={(e) => setUserTranslation(e.target.value)}
+            placeholder="Your translation"
+          />
+          <Button onClick={checkTranslation} disabled={loading}>
+            {loading ? 'Checking...' : 'Check Translation'}
+          </Button>
+        </div>
+      )}
+    </div>
+  )
 }

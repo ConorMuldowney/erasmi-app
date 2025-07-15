@@ -1,18 +1,17 @@
-"use client"
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown from 'react-markdown'
 
 interface FeedbackProps {
-  result: string;
+  result: string
 }
 
 export default function Feedback({ result }: FeedbackProps) {
   return (
-    <main className="p-4 sm:p-6 md:p-8 h-full w-full overflow-auto">
-      <div className="rounded-xl shadow-md p-4 sm:p-6 space-y-6 w-full max-w-xl mx-auto">
-        <div className="prose prose-sm sm:prose-base md:prose-lg w-full max-w-none">
+    <div className="w-full h-full overflow-auto px-4 py-6">
+      <div className="mx-auto w-full max-w-2xl space-y-6 rounded-xl border p-6 shadow-sm">
+        <div className="prose prose-sm sm:prose-base md:prose-lg max-w-none">
           <ReactMarkdown>{result}</ReactMarkdown>
         </div>
       </div>
-    </main>
-  );
+    </div>
+  )
 }
