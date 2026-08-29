@@ -16,11 +16,3 @@ Erasmi is a playful and interactive app designed to help users learn a new langu
 1. **Set Up Your Practice**: Input your language level and any optional preferences like vocabulary, sentence structures, or tenses.
 2. **Translate Sentences**: Erasmi generates sentences in your native language for you to translate.
 3. **Get Feedback**: Submit your translation and see what you got right, what needs improvement, and explore correct alternatives.
-
-### Why Choose Erasmi?
-
-Erasmi goes beyond traditional flashcards and reading exercises by providing active, situational language training. It's like having a personal language coach that adapts to your needs and helps you build confidence in real-world scenarios.
-
-### Get Started
-
-Ready to take your language learning to the next level? Download Erasmi today and start practicing!
